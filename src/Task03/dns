@@ -1,0 +1,62 @@
+dns
+
+
+
+203	716.361088	10.10.10.2	10.10.10.1	DNS	67	Standard query 0x3949 A my.site
+
+Domain Name System (query)
+	Queries
+		my.site: type A, class IN
+
+[Response In: 204]
+
+
+
+
+
+204	716.377090	10.10.10.1	10.10.10.2	DNS	83	Standard query response 0x3949 A my.site A 10.10.30.1
+
+Domain Name System (response)
+	Queries
+		my.site: type A, class IN
+		
+
+	Answers
+		my.site: type A, class IN, addr 10.10.30.1
+
+- запрос my.site имеет тип A, класс IN;
+- DNS-запрос от R2 (10.10.10.2) к R1 (10.10.10.1) идёт с UDP-порта 56817 на 53;
+- ответ возвращается с UDP-порта 53 на 56817;
+- ответ содержит адрес 10.10.30.1.
+
+
+
+
+Frame 203: Packet, 67 bytes on wire (536 bits), 67 bytes captured (536 bits)
+Ethernet II, Src: c4:02:27:1c:00:00 (c4:02:27:1c:00:00), Dst: c4:01:63:dc:00:00 (c4:01:63:dc:00:00)
+Internet Protocol Version 4, Src: 10.10.10.2, Dst: 10.10.10.1
+User Datagram Protocol, Src Port: 56817, Dst Port: 53
+    Source Port: 56817
+    Destination Port: 53
+    Length: 33
+    Checksum: 0x59e4 [unverified]
+    [Checksum Status: Unverified]
+    [Stream index: 1]
+    [Stream Packet Number: 1]
+    [Timestamps]
+    UDP payload (25 bytes)
+Domain Name System (query)
+    Transaction ID: 0x3949
+    Flags: 0x0100 Standard query
+    Questions: 1
+    Answer RRs: 0
+    Authority RRs: 0
+    Additional RRs: 0
+    Queries
+        my.site: type A, class IN
+            Name: my.site
+            [Name Length: 7]
+            [Label Count: 2]
+            Type: A (1) (Host Address)
+            Class: IN (0x0001)
+    [Response In: 204]
